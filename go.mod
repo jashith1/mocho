@@ -2,7 +2,10 @@ module github.com/jashith1/mocho
 
 go 1.27.4
 
-require github.com/jackc/pgx/v5 v5.14.0
+require (
+	github.com/jackc/pgx/v5 v5.14.0
+	github.com/joho/godotenv v1.5.1
+)
 
 require (
 	github.com/jackc/pgpassfile v1.0.0 // indirect
