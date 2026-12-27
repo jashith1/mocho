@@ -28,6 +28,14 @@ func main() {
 	log.Println("connected to postgresql")
 
 	mux := http.NewServeMux()
+	mux.HandleFunc("GET /health", func(w http.ResponseWriter, req *http.Request) {
+		if err := pool.Ping(req.Context()); err != nil {
+			http.Error(w, "database unreachable", http.StatusServiceUnavailable)
+			return
+		}
+
+		w.Write([]byte("ok\n"))
+	})
 
 	log.Printf("starting HTTP server on localhost:%d", port)
 	log.Fatal(http.ListenAndServe(fmt.Sprintf("localhost:%d", port), mux))
